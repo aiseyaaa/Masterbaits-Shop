@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Bait's Tackle — Fishing Gear Built for Local Water</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12211F; --base:#F4F6F3; --surface:#FFFFFF;
+    --brand:#1B4B4A; --brand-light:#2A6664; --accent:#F2542D;
+    --line:#D8DED9; --muted:#5B6B66;
+    --font-display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EAF2F0; --base:#0D1615; --surface:#152322;
+      --brand:#57C9C4; --brand-light:#7BD9D4; --accent:#FF7C4D; --line:#25403C; --muted:#9FB4AF;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EAF2F0; --base:#0D1615; --surface:#152322;
+    --brand:#57C9C4; --brand-light:#7BD9D4; --accent:#FF7C4D; --line:#25403C; --muted:#9FB4AF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--base);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;transition:background-color .3s ease, color .3s ease;}
+  h1,h2{font-family:var(--font-display);margin:0;}
+  a{color:inherit;}
+  .icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  header{padding:24px 0;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);}
+  .logo .icon{width:30px;height:30px;color:var(--brand);}
+  .header-row{display:flex;align-items:center;justify-content:space-between;}
+  .header-links{display:flex;gap:10px;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 22px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;}
+  .btn .icon{width:15px;height:15px;transition:transform .2s ease;}
+  .btn-primary{background:var(--brand);color:#fff;}
+  .btn-primary:hover{background:var(--brand-light);transform:translateY(-2px);box-shadow:0 8px 20px -8px color-mix(in srgb, var(--brand) 60%, transparent);}
+  .btn-primary:hover .icon{transform:translateX(3px);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+  .theme-toggle{background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;transition:border-color .15s ease, transform .2s ease;flex-shrink:0;}
+  .theme-toggle:hover{border-color:var(--brand);transform:rotate(18deg);}
+  .theme-toggle .icon{width:18px;height:18px;}
+
+  .hero{padding:70px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:-120px;right:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%);pointer-events:none;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;position:relative;}
+  .eyebrow-tag{display:inline-block;font-weight:600;font-size:13px;color:var(--brand);background:color-mix(in srgb, var(--brand) 12%, transparent);padding:5px 12px;border-radius:6px;margin-bottom:18px;}
+  .hero h1{font-size:50px;font-weight:800;letter-spacing:-0.02em;max-width:11ch;}
+  .hero p.lede{margin:20px 0 30px;font-size:18px;color:var(--muted);max-width:42ch;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-art svg{width:100%;max-width:360px;height:auto;color:var(--brand);overflow:visible;}
+  .hero-art{touch-action:pan-y;-webkit-tap-highlight-color:transparent;}
+  #rig{will-change:transform;}
+  .hero-art{display:flex;justify-content:center;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .strip{padding:44px 0;border-bottom:1px solid var(--line);}
+  .strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .strip-item{display:flex;gap:14px;align-items:flex-start;}
+  .strip-item .icon-wrap{width:40px;height:40px;border-radius:9px;background:color-mix(in srgb, var(--brand) 10%, transparent);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s ease;}
+  .strip-item:hover .icon-wrap{transform:scale(1.1) rotate(-6deg);}
+  .strip-item .icon-wrap .icon{width:20px;height:20px;color:var(--brand);}
+  .strip-item h3{font-size:15px;font-weight:700;margin-bottom:4px;}
+  .strip-item p{font-size:13.5px;color:var(--muted);margin:0;}
+
+  .paths{padding:64px 0;}
+  .paths h2{font-size:28px;font-weight:700;margin-bottom:8px;}
+  .paths > .wrap > p{color:var(--muted);margin:0 0 32px;}
+  .path-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .path-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;}
+  .path-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px rgba(0,0,0,0.25);border-color:var(--brand);}
+  .path-card .icon-wrap{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb, var(--brand) 10%, transparent);display:flex;align-items:center;justify-content:center;transition:transform .2s ease;}
+  .path-card:hover .icon-wrap{transform:scale(1.08);}
+  .path-card .icon-wrap .icon{width:22px;height:22px;color:var(--brand);}
+  .path-card h3{font-size:19px;font-weight:700;}
+  .path-card p{color:var(--muted);font-size:14px;margin:0;flex:1;}
+  .path-card .btn{transition:gap .2s ease, background-color .15s ease;}
+  .path-card:hover .btn .icon{transform:translateX(3px);}
+
+  footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;max-width:none;}
+    .hero-art{order:-1;margin-bottom:8px;}
+    .hero-art svg{max-width:220px;}
+    .strip-grid{grid-template-columns:1fr;}
+    .path-grid{grid-template-columns:1fr;}
+    .header-links{gap:8px;}
+    .header-links .btn{padding:9px 14px;font-size:13px;}
+  }
+
+  /* Signed-in customer UI */
+  .cust-only{display:none;}
+  .is-customer .guest-only{display:none !important;}
+  .is-customer .acct{display:block;}
+  .is-customer .acct-section{display:block;}
+  .acct{position:relative;display:none;}
+  .acct-btn{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer;color:var(--ink);font:600 14px var(--font-body);transition:border-color .15s ease;}
+  .acct-btn:hover,.acct-btn[aria-expanded="true"]{border-color:var(--brand);}
+  .acct-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px var(--font-display);flex-shrink:0;}
+  .acct-name{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .acct-btn .chev{width:12px;height:12px;transition:transform .2s ease;}
+  .acct-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  .acct-menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s ease, transform .15s ease, visibility .15s ease;z-index:50;}
+  .acct-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .acct-head{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;min-width:0;}
+  .acct-head b{display:block;font-size:14px;overflow-wrap:anywhere;line-height:1.3;}
+  .acct-head span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+  .acct-menu a,.acct-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:8px;border:none;background:none;text-decoration:none;color:var(--ink);font:600 13.5px var(--font-body);cursor:pointer;text-align:left;}
+  .acct-menu a:hover,.acct-menu button:hover{background:color-mix(in srgb, var(--brand) 10%, transparent);}
+  .acct-menu .icon{width:17px;height:17px;color:var(--brand);}
+  .acct-menu .badge,.acct-card .badge{margin-left:auto;background:var(--accent);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px;}
+  .acct-menu hr{border:none;border-top:1px solid var(--line);margin:6px 0;}
+  .acct-section{display:none;padding:8px 0 0;}
+  .acct-section h2{font-size:28px;}
+  .acct-section > .wrap > p{color:var(--muted);margin:8px 0 24px;}
+  .acct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+  .acct-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s ease, transform .15s ease;}
+  .acct-card:hover{border-color:var(--brand);transform:translateY(-3px);}
+  .acct-card .ico{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+  .acct-card .ico .icon{width:20px;height:20px;}
+  .acct-card h3{margin:0;font:700 16px var(--font-display);display:flex;align-items:center;gap:8px;}
+  .acct-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;}
+  .acct-card.primary{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .acct-card.primary p{color:rgba(255,255,255,.82);}
+  .acct-card.primary .ico{background:rgba(255,255,255,.16);color:#fff;}
+  @media (max-width:640px){.acct-name{display:none;}.acct-btn{padding:4px;}.acct-btn .chev{display:none;}}
+
+  /* Brand logo: light/dark versions follow the theme; phones show just the round emblem */
+  .logo{line-height:0;}
+  .logo-img{display:block;height:46px;width:auto;max-width:100%;}
+  .logo-img.logo-dark,.logo-img.logo-mark{display:none;}
+  :root[data-theme="dark"] .logo-img.logo-light{display:none;}
+  :root[data-theme="dark"] .logo-img.logo-dark{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .logo-img.logo-light{display:none;}
+    :root:not([data-theme="light"]) .logo-img.logo-dark{display:block;}
+  }
+  @media (max-width:560px){
+    .logo-img.logo-light,.logo-img.logo-dark{display:none !important;}
+    .logo-img.logo-mark{display:block;height:38px;}
+  }
+
+  /* Admin signed in on the customer pages: same menu, plus a Dashboard link */
+  .acct-menu .for-admin,.acct-card.for-admin{display:none;}
+  .is-admin .acct-menu .for-admin{display:flex;}
+  .is-admin .acct-card.for-admin{display:flex;}
+  .is-admin .acct-menu .for-customer,.is-admin .acct-card.for-customer{display:none;}
+  .acct-menu .for-admin{font-weight:700;}
+</style>
+<link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+<script>(function(){try{var t=localStorage.getItem('masterbaits_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-fish" viewBox="0 0 48 48"><g transform="rotate(-38 24 22)"><path d="M13 21C18 14 28 14 36 18L39 19.5 33 22.5 38 26C32 30 20 30 13 23Z"/><path d="M13 21L6 15 8.5 22 6 29 13 23"/><path d="M22 15L25 9.5 29 15.5"/><path d="M26 18.5C24.5 21 24.5 24 26 26.5"/><circle cx="31" cy="19" r="1.2" fill="currentColor" stroke="none"/></g><path d="M47 1.5L43 4.6"/><ellipse cx="41" cy="6.4" rx="2.4" ry="1.1" transform="rotate(-38 41 6.4)"/><path d="M40.2 8.2v1.6c0 1.2-1.4 1.4-2 .6"/><path d="M6 42c3-3.2 6-3.2 9 0s6 3.2 9 0 6-3.2 9 0"/><circle cx="39" cy="37.5" r=".9" fill="currentColor" stroke="none"/><circle cx="4.5" cy="36.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12l-8 8-10-10V4h6z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 12h11.6L21 8H7"/><circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><line x1="12" y1="12" x2="12" y2="21"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap header-row">
+    <a href="#" class="logo"><img class="logo-img logo-light" src="images/logo-horizontal.svg" alt="Master Bait's Tackle" width="222" height="46"><img class="logo-img logo-dark" src="images/logo-horizontal-dark.svg" alt="Master Bait's Tackle" width="222" height="46"><img class="logo-img logo-mark" src="images/logo-mark.svg" alt="Master Bait's Tackle" width="38" height="38"></a>
+    <div class="header-links">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button"></button>
+      <a href="login.html" class="btn btn-ghost guest-only">Log in</a>
+      <a href="login.html" class="btn btn-primary guest-only">Sign up</a>
+      <a href="baitworks-tackle-shop.html" class="btn btn-ghost cust-only" id="navShop">Shop</a>
+      <div class="acct" id="acct">
+        <button class="acct-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="acct-avatar" id="acctAvatar">A</span><span class="acct-name" id="acctName">Account</span>
+          <svg class="icon chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acct-menu" id="acctMenu" role="menu">
+          <div class="acct-head"><b id="acctFull">Account</b><span id="acctEmail"></span></div>
+          <a href="admin-dashboard.html" class="for-admin" role="menuitem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+          <a href="customer-dashboard.html#cart" class="for-customer" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>My cart<span class="badge" data-cart-badge hidden></span></a>
+          <a href="customer-dashboard.html#orders" class="for-customer" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Order history</a>
+          <a href="customer-dashboard.html#profile" class="for-customer" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Profile &amp; address</a>
+          <hr>
+          <button type="button" id="logoutBtn" role="menuitem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4"/><line x1="20" y1="12" x2="9" y2="12"/></svg>Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow-tag">Cebu-based · ships nationwide</span>
+      <h1>Gear that holds up past the first bite.</h1>
+      <p class="lede">Rods, reels, lures and rigging picked for reef, offshore and everything in between — tested by anglers who actually fish this water.</p>
+      <div class="btn-row">
+        <a href="baitworks-tackle-shop.html" class="btn btn-primary">Browse the shop<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="login.html" class="btn btn-ghost">Log in or sign up</a>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <svg id="heroSvg" viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A fishing line with a hook baited with a worm, with bubbles floating around it">
+      <g id="rig">
+        <path class="line" d="M100 0C99 30 102 62 100 116" stroke-width="1.6"/>
+        <circle cx="100" cy="120" r="3.6" stroke-width="2.4"/>
+        <path d="M100 124V170C100 202 62 204 62 170L62 158" stroke-width="3"/>
+        <path d="M62 170L69 162" stroke-width="3"/>
+        <path class="worm" d="M96 132C112 140 88 150 102 160C114 168 108 178 114 188" stroke="var(--accent)" stroke-width="7" opacity="1"/>
+        <path d="M96 132C112 140 88 150 102 160C114 168 108 178 114 188" stroke="var(--base)" stroke-width="7" stroke-linecap="butt" stroke-dasharray="1.2 4.2" opacity=".18"/>
+      </g>
+        <g id="bubbles"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-grid">
+    <div class="strip-item reveal">
+      <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></div>
+      <div><h3>Nationwide shipping</h3><p>Free shipping on orders over ₱3,000.</p></div>
+    </div>
+    <div class="strip-item reveal">
+      <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+      <div><h3>Tested gear</h3><p>Everything's proven on reef and open water first.</p></div>
+    </div>
+    <div class="strip-item reveal">
+      <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></div>
+      <div><h3>Fair local pricing</h3><p>No import markup games — priced for anglers, not tourists.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="paths acct-section cust-only" id="acctSection">
+  <div class="wrap">
+    <h2 id="welcomeTitle">Welcome back</h2>
+    <p>Everything for your account in one place.</p>
+    <div class="acct-grid">
+      <a href="baitworks-tackle-shop.html" class="acct-card primary"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>Shop gear</h3><p>Browse rods, reels, lures and more.</p></a>
+      <a href="admin-dashboard.html" class="acct-card for-admin"><div class="ico"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div><h3>Admin dashboard</h3><p>Manage products, orders and site content.</p></a>
+      <a href="customer-dashboard.html#cart" class="acct-card for-customer"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>My cart<span class="badge" data-cart-badge hidden></span></h3><p>Review items and place your order.</p></a>
+      <a href="customer-dashboard.html#orders" class="acct-card for-customer"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></div><h3>Order history</h3><p>Track the status of your orders.</p></a>
+      <a href="customer-dashboard.html#profile" class="acct-card for-customer"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></div><h3>Profile &amp; address</h3><p>Keep your details ready for checkout.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="paths guest-only">
+  <div class="wrap">
+    <h2>Get started</h2>
+    <p>Browse as a guest, or set up an account to track orders and speed up checkout.</p>
+    <div class="path-grid">
+      <a href="baitworks-tackle-shop.html" class="path-card reveal" style="text-decoration:none;">
+        <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></div>
+        <h3>Shop as a guest</h3>
+        <p>Browse the full catalog and check out without creating an account.</p>
+        <span class="btn btn-ghost" style="align-self:flex-start;">Go to shop<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="login.html" class="path-card reveal" style="text-decoration:none;">
+        <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></div>
+        <h3>Log in or create an account</h3>
+        <p>Save your address, track order status, and check out faster next time.</p>
+        <span class="btn btn-primary" style="align-self:flex-start;">Continue<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Master Bait's Tackle. All rights reserved.</footer>
+
+<script>
+(function(){
+  "use strict";
+  var themeBtn = document.getElementById('themeToggle');
+  function currentTheme(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if(t) return t;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paintToggle(){
+    themeBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#'+(currentTheme()==='dark' ? 'i-sun' : 'i-moon')+'"/></svg>';
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = currentTheme()==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('masterbaits_theme', next); }catch(e){}
+    paintToggle();
+  });
+  paintToggle();
+
+  /* Signed-in customer state */
+  function post(url){ return fetch(url,{method:'POST',credentials:'include'}); }
+  fetch('api/me.php',{credentials:'include',cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
+    if(!s || (s.role!=='customer' && s.role!=='admin')) return;
+    var isAdm = s.role==='admin';
+    var p = s.profile||{}, name = p.name||(isAdm ? 'Admin' : 'Customer');
+    document.body.classList.add('is-customer');
+    if(isAdm) document.body.classList.add('is-admin');
+    document.getElementById('acctAvatar').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('acctName').textContent = name.split(' ')[0];
+    document.getElementById('acctFull').textContent = name;
+    document.getElementById('acctEmail').textContent = p.email||'';
+    document.getElementById('acctEmail').title = p.email||'';
+    document.getElementById('welcomeTitle').textContent = 'Welcome back, '+name.split(' ')[0];
+    document.querySelectorAll('.hero .btn-ghost[href="login.html"]').forEach(function(a){
+      a.textContent = isAdm ? 'Dashboard' : 'My account'; a.href = isAdm ? 'admin-dashboard.html' : 'customer-dashboard.html#cart';
+    });
+    if(isAdm) return;
+    return fetch('api/cart.php',{credentials:'include'}).then(function(r){return r.json();}).then(function(d){
+      var n = Object.keys(d.cart||{}).reduce(function(t,k){return t+(d.cart[k]||0);},0);
+      if(n>0) document.querySelectorAll('[data-cart-badge]').forEach(function(b){ b.textContent=n; b.hidden=false; });
+    });
+  }).catch(function(){});
+
+  var acctBtn = document.getElementById('acctBtn'), acctMenu = document.getElementById('acctMenu');
+  function setMenu(open){ acctMenu.classList.toggle('open',open); acctBtn.setAttribute('aria-expanded',open); }
+  acctBtn.addEventListener('click', function(e){ e.stopPropagation(); setMenu(!acctMenu.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if(!acctMenu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    post('api/logout.php').finally(function(){ window.location.reload(); });
+  });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+  /* Hero: fishing line + baited hook, with bubbles that scatter when the pointer touches them */
+  (function(){
+    var art = document.getElementById('heroArt');
+    var svg = document.getElementById('heroSvg');
+    var layer = document.getElementById('bubbles');
+    var rig = document.getElementById('rig');
+    if(!art || !svg || !layer || !rig) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 200, H = 240;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var bubbles = [];
+    var AMBIENT = 16, MAX_TOTAL = 60;
+    var ptr = {x:-999, y:-999, inside:false, lastX:null};
+    var kick = 0;            // extra swing of the line caused by the pointer
+    var running = false, last = 0;
+
+    function makeEl(r){
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', r.toFixed(2));
+      c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', 'currentColor');
+      c.setAttribute('stroke-width', '1.2');
+      layer.appendChild(c);
+      return c;
+    }
+    function ambient(initial){
+      var r = 1.6 + Math.random()*3.6;
+      var b = {
+        el: makeEl(r), r: r, burst: false, life: 1,
+        x: 30 + Math.random()*140,
+        y: initial ? Math.random()*H : H + r + Math.random()*20,
+        vx: 0, vy: 0,                         // scatter velocity (decays)
+        rise: 0.12 + Math.random()*0.26,      // steady upward drift
+        ph: Math.random()*6.28,
+        op: 0.35 + Math.random()*0.4
+      };
+      bubbles.push(b);
+      draw(b);
+    }
+    function burst(x, y, n){
+      for(var i=0; i<n && bubbles.length < MAX_TOTAL; i++){
+        var r = 1.2 + Math.random()*2.8, ang = Math.random()*6.283, sp = 1.4 + Math.random()*2.6;
+        var b = { el: makeEl(r), r: r, burst: true, life: 1, x: x, y: y,
+                  vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp, rise: 0.25, ph: Math.random()*6.28, op: 0.8 };
+        bubbles.push(b);
+        draw(b);
+      }
+    }
+    function draw(b){
+      b.el.setAttribute('cx', b.x.toFixed(2));
+      b.el.setAttribute('cy', b.y.toFixed(2));
+      b.el.setAttribute('opacity', (b.burst ? b.op*Math.max(b.life,0) : b.op).toFixed(2));
+    }
+    function toSvg(e){
+      var r = svg.getBoundingClientRect();
+      if(!r.width) return null;
+      return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+    }
+    // Scatter every bubble within reach of (x, y); strength 1 = hover, bigger = click
+    function scatter(x, y, reach, strength){
+      for(var i=0; i<bubbles.length; i++){
+        var b = bubbles[i], dx = b.x - x, dy = b.y - y, d = Math.sqrt(dx*dx + dy*dy) || 0.01;
+        if(d < reach){
+          var f = Math.pow(1 - d/reach, 2) * strength;
+          b.vx += dx/d * f;
+          b.vy += dy/d * f;
+        }
+      }
+    }
+
+    function step(now){
+      if(!running) return;
+      var dt = Math.min(32, now - last) / 16.67; last = now;
+      var damp = Math.pow(0.95, dt);
+
+      if(ptr.inside) scatter(ptr.x, ptr.y, 30, 0.55*dt);
+
+      for(var i=bubbles.length-1; i>=0; i--){
+        var b = bubbles[i];
+        b.x += b.vx*dt + Math.sin(now/650 + b.ph)*0.1*dt;
+        b.y += (b.vy - b.rise)*dt;
+        b.vx *= damp; b.vy *= damp;
+        if(b.burst){
+          b.life -= 0.016*dt;
+          if(b.life <= 0){ layer.removeChild(b.el); bubbles.splice(i,1); continue; }
+        } else if(b.y < -b.r*2 || b.x < -40 || b.x > W+40 || b.y > H+80){
+          // drifted out of view: recycle at the bottom
+          b.x = 30 + Math.random()*140; b.y = H + b.r + Math.random()*20; b.vx = b.vy = 0;
+        }
+        draw(b);
+      }
+
+      // the line sways gently on its own, and swings when the pointer brushes past
+      kick *= Math.pow(0.94, dt);
+      var angle = Math.sin(now/1500)*1.4 + kick;
+      rig.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 100 0)');
+
+      requestAnimationFrame(step);
+    }
+    function start(){ if(running || reduce) return; running = true; last = performance.now(); requestAnimationFrame(step); }
+    function stop(){ running = false; }
+
+    for(var i=0; i<AMBIENT; i++) ambient(true);
+    if(reduce) return;   // static bubbles only for people who prefer less motion
+
+    art.addEventListener('pointerenter', function(e){
+      var p = toSvg(e); if(!p) return;
+      ptr.inside = true; ptr.x = p.x; ptr.y = p.y; ptr.lastX = p.x;
+      burst(p.x, p.y, 6);
+    });
+    art.addEventListener('pointermove', function(e){
+      var p = toSvg(e); if(!p) return;
+      ptr.inside = true;
+      if(ptr.lastX !== null){ kick = Math.max(-9, Math.min(9, kick + (p.x - ptr.lastX)*0.08)); }
+      ptr.x = p.x; ptr.y = p.y; ptr.lastX = p.x;
+    });
+    art.addEventListener('pointerleave', function(){ ptr.inside = false; ptr.lastX = null; });
+    art.addEventListener('pointerdown', function(e){
+      var p = toSvg(e); if(!p) return;
+      ptr.x = p.x; ptr.y = p.y;
+      scatter(p.x, p.y, 70, 4);
+      burst(p.x, p.y, 10);
+      kick = (p.x < 100 ? 1 : -1) * 6;
+    });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){ entries[0].isIntersecting ? start() : stop(); }).observe(art);
+    } else { start(); }
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+  })();
+</script>
+<script src="js/chat.js"></script>
+<script src="js/notify.js"></script>
+<script src="js/chat-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Master Bait's Tackle</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12211F; --base:#F4F6F3; --surface:#FFFFFF;
+    --brand:#1B4B4A; --brand-light:#2A6664; --accent:#F2542D;
+    --line:#D8DED9; --muted:#5B6B66; --danger:#C1442E;
+    --amber:#B9812E; --blue:#2C6E9E; --green:#2E8B57;
+    --font-display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EAF2F0; --base:#0D1615; --surface:#152322;
+      --brand:#57C9C4; --brand-light:#7BD9D4; --accent:#FF7C4D;
+      --line:#25403C; --muted:#9FB4AF;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EAF2F0; --base:#0D1615; --surface:#152322;
+    --brand:#57C9C4; --brand-light:#7BD9D4; --accent:#FF7C4D;
+    --line:#25403C; --muted:#9FB4AF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--base);color:var(--ink);font-family:var(--font-body);font-size:14px;-webkit-font-smoothing:antialiased;transition:background-color .3s ease, color .3s ease;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select,textarea{font-family:inherit;}
+  .icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;}
+
+  header{background:var(--surface);border-bottom:1px solid var(--line);}
+  .header-row{max-width:1040px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);}
+  .logo .icon{width:28px;height:28px;color:var(--brand);}
+  .header-right{display:flex;align-items:center;gap:16px;}
+  .back-link{display:flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:13px;transition:color .15s ease;}
+  .back-link:hover{color:var(--brand);}
+  .back-link .icon{width:15px;height:15px;}
+  .theme-toggle{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;transition:border-color .15s ease, transform .2s ease;flex-shrink:0;}
+  .theme-toggle:hover{border-color:var(--brand);transform:rotate(18deg);}
+  .theme-toggle .icon{width:16px;height:16px;}
+
+  .shell{max-width:1040px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;}
+  .account-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, var(--brand), var(--brand-light));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);flex-shrink:0;}
+  .account-info{min-width:0;flex:1;}
+  .account-card .name{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere;}
+  .account-card .email{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .nav{display:flex;flex-direction:column;gap:2px;}
+  .nav button{display:flex;align-items:center;gap:10px;background:none;border:none;text-align:left;padding:10px 12px;border-radius:8px;color:var(--muted);font-weight:600;font-size:13.5px;border-left:3px solid transparent;transition:background-color .15s ease, color .15s ease, border-color .15s ease;}
+  .nav button .icon{width:17px;height:17px;}
+  .nav button:hover{background:color-mix(in srgb, var(--brand) 8%, transparent);color:var(--ink);}
+  .nav button.active{background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--brand);border-left-color:var(--brand);}
+
+  .view{display:none;}
+  .view.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .page-head{margin-bottom:22px;}
+  .page-head h1{font-size:22px;font-weight:700;}
+  .page-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:8px;border:1px solid transparent;background:none;transition:background-color .15s ease, transform .15s ease, box-shadow .15s ease, border-color .15s ease;}
+  .btn .icon{width:15px;height:15px;}
+  .btn-primary{background:var(--brand);color:#fff;}
+  .btn-primary:hover{background:var(--brand-light);transform:translateY(-1px);}
+  .btn-accent{background:var(--accent);color:#fff;}
+  .btn-accent:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 22px -10px color-mix(in srgb, var(--accent) 60%, transparent);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--brand);}
+
+  .stepper{display:flex;align-items:flex-start;margin-top:14px;}
+  .stepper .step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;}
+  .stepper .dot{width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;z-index:1;transition:background-color .2s ease, color .2s ease;}
+  .stepper .step.filled .dot{background:var(--brand);color:#fff;}
+  .stepper .step::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0;}
+  .stepper .step:first-child::before{display:none;}
+  .stepper .step.filled::before{background:var(--brand);}
+  .stepper .label{font-size:10.5px;color:var(--muted);margin-top:6px;font-weight:600;}
+  .stepper .step.filled .label{color:var(--ink);}
+
+  /* Cart */
+  .cart-line{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;align-items:center;}
+  .cart-line-art{width:56px;height:56px;border-radius:8px;background:color-mix(in srgb, var(--brand) 8%, var(--base));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .cart-line-art .icon{width:26px;height:26px;color:var(--brand);}
+  .cart-line-info{flex:1;}
+  .cart-line-info .name{font-weight:700;font-size:14px;}
+  .cart-line-info .cat{font-size:12px;color:var(--muted);}
+  .cart-line-info .opts{font-size:12px;color:var(--brand);font-weight:600;margin-top:2px;}
+  .qty-row{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .qty-btn{width:26px;height:26px;border:1px solid var(--line);background:var(--base);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .qty-btn .icon{width:12px;height:12px;}
+  .qty-val{font-size:13px;font-weight:700;min-width:16px;text-align:center;}
+  .cart-line-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+  .cart-line-right .price{font-weight:700;}
+  .remove-btn{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;}
+  .remove-btn:hover{color:var(--danger);}
+  .cart-summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:20px;}
+  .sum-row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);padding:6px 0;}
+  .sum-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:12px;border-top:1px solid var(--line);margin-top:8px;}
+  .empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:48px 20px;text-align:center;color:var(--muted);}
+  .empty-state .icon{width:32px;height:32px;color:var(--brand);margin-bottom:12px;}
+
+  /* Orders */
+  .order-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px;}
+  .order-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+  .order-top .id{font-weight:700;font-family:var(--font-display);}
+  .order-top .date{font-size:12px;color:var(--muted);}
+  .status-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;}
+  .status-pending{background:color-mix(in srgb, var(--amber) 16%, transparent);color:var(--amber);}
+  .status-processing{background:color-mix(in srgb, var(--brand) 16%, transparent);color:var(--brand);}
+  .status-shipped{background:color-mix(in srgb, var(--blue) 16%, transparent);color:var(--blue);}
+  .status-completed{background:color-mix(in srgb, var(--green) 16%, transparent);color:var(--green);}
+  .status-cancelled{background:color-mix(in srgb, var(--danger) 16%, transparent);color:var(--danger);}
+  .order-items{font-size:13px;color:var(--muted);margin-bottom:10px;}
+  .order-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;}
+  .order-foot .total{font-weight:700;}
+  .progress-track{display:flex;gap:4px;margin-top:12px;}
+  .progress-seg{flex:1;height:4px;border-radius:2px;background:var(--line);}
+  .progress-seg.filled{background:var(--brand);}
+
+  /* Profile */
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;min-width:0;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--muted);}
+  .field input,.field textarea{width:100%;min-width:0;text-overflow:ellipsis;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:13.5px;background:var(--surface);color:var(--ink);}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:1px;}
+  .field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;}
+  .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:560px;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(24px);background:var(--ink);color:var(--base);padding:12px 22px;border-radius:8px;font-size:13.5px;font-weight:600;transition:transform .2s ease, opacity .2s ease, visibility .2s ease;z-index:200;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);opacity:0;visibility:hidden;pointer-events:none;}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;}
+  .toast .icon{width:16px;height:16px;color:var(--brand-light);}
+
+  @media (max-width:760px){
+    .shell{grid-template-columns:minmax(0,1fr);padding:24px 16px 60px;gap:20px;}
+    .header-row{padding:0 16px;}
+    .header-right{gap:12px;}
+    .nav{flex-direction:row;overflow-x:auto;}
+    .nav button{border-left:none;border-bottom:3px solid transparent;white-space:nowrap;}
+    .nav button.active{border-left:none;border-bottom-color:var(--brand);}
+    .field-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:430px){
+    .header-row{gap:8px;}
+    .logo{font-size:16px;gap:6px;}
+    .logo .icon{width:24px;height:24px;}
+    .header-right{gap:8px;}
+    .back-link{font-size:12px;gap:4px;}
+    .theme-toggle{width:32px;height:32px;}
+  }
+
+  /* Brand logo: light/dark versions follow the theme; phones show just the round emblem */
+  .logo{line-height:0;}
+  .logo-img{display:block;height:46px;width:auto;max-width:100%;}
+  .logo-img.logo-dark,.logo-img.logo-mark{display:none;}
+  :root[data-theme="dark"] .logo-img.logo-light{display:none;}
+  :root[data-theme="dark"] .logo-img.logo-dark{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .logo-img.logo-light{display:none;}
+    :root:not([data-theme="light"]) .logo-img.logo-dark{display:block;}
+  }
+  @media (max-width:560px){
+    .logo-img.logo-light,.logo-img.logo-dark{display:none !important;}
+    .logo-img.logo-mark{display:block;height:38px;}
+  }
+
+  /* Cancel an order */
+  .cancel-link{background:none;border:0;padding:0;color:var(--danger);font:600 13px var(--font-body);cursor:pointer;text-decoration:underline;}
+  .cancel-link:hover{opacity:.8;}
+  .cxnote{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);border-left:3px solid var(--danger);padding:8px 12px;background:color-mix(in srgb,var(--danger) 6%,transparent);border-radius:0 8px 8px 0;}
+  .cxnote b{color:var(--ink);}
+  .cxm-overlay{position:fixed;inset:0;background:rgba(10,20,18,.55);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;}
+  .cxm-overlay.open{opacity:1;visibility:visible;}
+  .cxm{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:440px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
+  .cxm h3{margin:0 0 6px;font:800 19px var(--font-display);}
+  .cxm p{margin:0 0 16px;font-size:13.5px;line-height:1.55;color:var(--muted);}
+  .cxm label{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px;}
+  .cxm select,.cxm textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--base);color:var(--ink);font:500 14px var(--font-body);margin-bottom:14px;}
+  .cxm textarea{min-height:64px;resize:vertical;}
+  .cxm select:focus,.cxm textarea:focus{outline:none;border-color:var(--brand);}
+  .cxm .cxerr{color:var(--danger);font-size:13px;font-weight:600;min-height:18px;margin:-4px 0 8px;}
+  .cxm .cxacts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+  .cxm .btn-danger{background:var(--danger);color:#fff;}
+  .cxm .btn-danger[disabled]{opacity:.6;cursor:wait;}
+</style>
+<link rel="stylesheet" href="css/chat.css">
+<style>
+  .nav-btn .count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#12211F;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;}
+  .count[hidden]{display:none;}
+  .ask-link{background:none;border:0;padding:0;color:var(--brand);font:600 13px var(--font-body);cursor:pointer;text-decoration:underline;}
+  .ask-link:hover{color:var(--brand-light);}
+  .recv{margin-top:14px;border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 8%,transparent);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .recv p{margin:0;font-size:13.5px;line-height:1.4;flex:1;min-width:200px;} .recv p b{display:block;}
+  .recv .acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .recv.done{border-color:var(--line);background:none;color:var(--green);font-weight:600;font-size:13.5px;justify-content:flex-start;}
+  .order-foot .grp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<script>(function(){try{var t=localStorage.getItem('masterbaits_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-fish" viewBox="0 0 48 48"><g transform="rotate(-38 24 22)"><path d="M13 21C18 14 28 14 36 18L39 19.5 33 22.5 38 26C32 30 20 30 13 23Z"/><path d="M13 21L6 15 8.5 22 6 29 13 23"/><path d="M22 15L25 9.5 29 15.5"/><path d="M26 18.5C24.5 21 24.5 24 26 26.5"/><circle cx="31" cy="19" r="1.2" fill="currentColor" stroke="none"/></g><path d="M47 1.5L43 4.6"/><ellipse cx="41" cy="6.4" rx="2.4" ry="1.1" transform="rotate(-38 41 6.4)"/><path d="M40.2 8.2v1.6c0 1.2-1.4 1.4-2 .6"/><path d="M6 42c3-3.2 6-3.2 9 0s6 3.2 9 0 6-3.2 9 0"/><circle cx="39" cy="37.5" r=".9" fill="currentColor" stroke="none"/><circle cx="4.5" cy="36.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 48 48"><circle cx="21" cy="28" r="14"/><circle cx="21" cy="28" r="7"/><circle cx="21" cy="28" r="1.5" fill="currentColor" stroke="none"/><path d="M21 14V8"/><path d="M12 8h18"/><path d="M34 22l7-5"/><circle cx="43" cy="15.5" r="2.6"/></symbol>
+  <symbol id="i-rod" viewBox="0 0 48 48"><line x1="6" y1="42" x2="40" y2="8"/><circle cx="15" cy="33" r="4.2"/><path d="M40 8c5 3 3 9 -1 11"/></symbol>
+  <symbol id="i-lure" viewBox="0 0 48 48"><path d="M24 6c9 0 10 16 0 24-10-8-9-24 0-24z"/><circle cx="24" cy="14" r="1.8" fill="currentColor" stroke="none"/><line x1="24" y1="30" x2="24" y2="37"/><path d="M24 37l-5 5M24 37l5 5M24 37v6"/></symbol>
+  <symbol id="i-line" viewBox="0 0 48 48"><path d="M4 26q10-16 20 0t20 0"/><circle cx="44" cy="26" r="3"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 48 48"><path d="M20 6v22a10 10 0 1 0 -10-10"/><path d="M9 20l-5-2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 48 48"><rect x="6" y="17" width="36" height="23" rx="2"/><path d="M17 17v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3"/><line x1="24" y1="17" x2="24" y2="40"/><line x1="6" y1="28" x2="42" y2="28"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 12h11.6L21 8H7"/><circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><line x1="12" y1="12" x2="12" y2="21"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><path d="M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+</svg>
+
+<header>
+  <div class="header-row">
+    <a href="baitworks-tackle-shop.html" class="logo"><img class="logo-img logo-light" src="images/logo-horizontal.svg" alt="Master Bait's Tackle" width="222" height="46"><img class="logo-img logo-dark" src="images/logo-horizontal-dark.svg" alt="Master Bait's Tackle" width="222" height="46"><img class="logo-img logo-mark" src="images/logo-mark.svg" alt="Master Bait's Tackle" width="38" height="38"></a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button"></button>
+      <a class="back-link" href="#" id="logoutLink">Log out</a>
+      <a class="back-link" href="baitworks-tackle-shop.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to shop</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <div>
+    <div class="account-card">
+      <div class="avatar" id="avatarInitial">A</div>
+      <div class="account-info"><div class="name" id="sidebarName">Ana Reyes</div><div class="email" id="sidebarEmail">ana@email.com</div></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="cart"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>My cart</button>
+      <button class="nav-btn" data-view="orders"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Order history</button>
+      <button class="nav-btn" data-view="profile"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Profile & address</button>
+      <button class="nav-btn" data-view="messages"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Messages<span class="count" id="navMsg" hidden></span></button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- CART -->
+    <section class="view active" id="view-cart">
+      <div class="page-head"><h1>My cart</h1><p>Review your items before placing an order.</p></div>
+      <div id="cartItems"></div>
+      <div class="cart-summary" id="cartSummaryWrap" style="display:none;">
+        <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₱0</span></div>
+        <div class="sum-row"><span>Shipping</span><span id="sumShipping">—</span></div>
+        <div class="sum-total"><span>Total</span><span id="sumTotal">₱0</span></div>
+        <button class="btn btn-accent" id="placeOrderBtn" style="width:100%;justify-content:center;margin-top:16px;">Place order</button>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="view" id="view-orders">
+      <div class="page-head"><h1>Order history</h1><p>Track the status of everything you've ordered.</p></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="view" id="view-messages">
+      <div class="page-head"><h1>Messages</h1><p>Ask us anything about your orders or our gear. We reply here.</p></div>
+      <div class="mb-chat">
+        <div class="mb-chat-head"><div><b>Master Bait's Tackle</b><small>Replies usually come within a day</small></div></div>
+        <div class="mb-thread" id="msgThread" aria-live="polite"></div>
+        <div class="mb-composer">
+          <select id="msgOrder" aria-label="What is this about?"></select>
+          <div class="mb-row"><textarea id="msgBody" rows="1" maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button type="button" class="mb-send" id="msgSend">Send</button></div>
+          <div class="mb-hint">Enter to send · Shift+Enter for a new line</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <div class="page-head"><h1>Profile & address</h1><p>Saved details we'll use to speed up checkout.</p></div>
+      <div class="profile-card">
+        <div class="field-row">
+          <div class="field"><label for="pfName">Full name</label><input id="pfName" type="text"></div>
+          <div class="field"><label for="pfPhone">Phone number</label><input id="pfPhone" type="tel"></div>
+        </div>
+        <div class="field"><label for="pfEmail">Email</label><input id="pfEmail" type="email" readonly style="opacity:.7;cursor:not-allowed;"></div>
+        <div class="field"><label for="pfAddress">Address</label><input id="pfAddress" type="text"></div>
+        <div class="field-row">
+          <div class="field"><label for="pfCity">City</label><input id="pfCity" type="text"></div>
+          <div class="field"><label for="pfZip">Postal code</label><input id="pfZip" type="text"></div>
+        </div>
+        <button class="btn btn-primary" id="saveProfileBtn"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Save changes</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="cxm-overlay" id="cxOverlay"><div class="cxm" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
+  <h3 id="cxTitle">Cancel this order?</h3>
+  <p id="cxSub">The items go back on the shelf and this can't be undone. You can always place a new order.</p>
+  <label for="cxReason">Why are you cancelling?</label>
+  <select id="cxReason">
+    <option value="">Choose a reason...</option>
+    <option>Ordered by mistake</option><option>Want to change items or size</option><option>Want to change the delivery address</option>
+    <option>Found a better price</option><option>Delivery will take too long</option><option>Other</option>
+  </select>
+  <label for="cxNote">Anything else we should know? <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+  <textarea id="cxNote" maxlength="200" placeholder="Optional"></textarea>
+  <div class="cxerr" id="cxErr"></div>
+  <div class="cxacts"><button type="button" class="btn btn-ghost" id="cxKeep">Keep my order</button><button type="button" class="btn btn-danger" id="cxGo">Yes, cancel order</button></div>
+</div></div>
+<div class="toast" id="toast"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="toastMsg">Saved</span></div>
+
+<script src="js/chat.js"></script>
+<script src="js/notify.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var catalog = [];      // loaded from api/products.php
+  var catNames = {};     // category id -> display name, loaded from api/categories.php
+  var cart = {};         // loaded from api/cart.php; key = "id" or "id::Type: Spinning, Series: 1000"
+  function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function splitKey(key){ var i = key.indexOf('::'); return i<0 ? {id:key, opts:''} : {id:key.slice(0,i), opts:key.slice(i+2)}; }
+  function optsObj(str){ var o = {}; if(!str) return o; str.split(', ').forEach(function(part){ var j = part.indexOf(': '); if(j>0) o[part.slice(0,j)] = part.slice(j+2); }); return o; }
+  var profile = {name:'', email:'', phone:'', address:'', city:'', zip:''};
+  var orderHistory = []; // loaded from api/orders.php
+
+  function api(url, opts){
+    opts = opts || {};
+    opts.credentials = 'include';
+    if(opts.body){
+      opts.headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
+      opts.body = JSON.stringify(opts.body);
+    }
+    return fetch(url, opts).then(function(res){
+      return res.json().then(function(data){
+        if(!res.ok) throw new Error(data.error || 'Something went wrong.');
+        return data;
+      });
+    });
+  }
+
+  function peso(n){ return '₱' + Number(n).toLocaleString('en-PH'); }
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  var navButtons = document.querySelectorAll('.nav-btn');
+  function goto(view){
+    navButtons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view')===view); });
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-'+view).classList.add('active');
+    try{ history.replaceState(null,'','#'+view); }catch(e){}
+    if(view==='cart') renderCart();
+    if(view==='orders') renderOrders();
+    if(view==='profile') renderProfile();
+    if(view==='messages') openMessages();
+  }
+  navButtons.forEach(function(b){ b.addEventListener('click', function(){ goto(b.getAttribute('data-view')); }); });
+
+  function cartSubtotal(){
+    return Object.keys(cart).reduce(function(sum,id){
+      var p = catalog.find(function(x){return x.id===splitKey(id).id;});
+      return p ? sum + p.price*cart[id] : sum;
+    },0);
+  }
+  function shippingFee(sub){ if(sub===0) return 0; return sub>=3000 ? 0 : 120; }
+
+  function renderCart(){
+    var wrap = document.getElementById('cartItems');
+    var ids = Object.keys(cart).filter(function(id){return cart[id]>0;});
+    if(ids.length===0){
+      wrap.innerHTML = '<div class="empty-state"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><div>Your cart is empty. Head back to the shop to add some gear.</div></div>';
+      document.getElementById('cartSummaryWrap').style.display = 'none';
+      return;
+    }
+    wrap.innerHTML = ids.map(function(id){
+      var sp = splitKey(id);
+      var p = catalog.find(function(x){return x.id===sp.id;});
+      if(!p) return '';
+      return '<div class="cart-line" data-id="'+esc(id)+'">'+
+        '<div class="cart-line-art"><svg class="icon" aria-hidden="true"><use href="#'+p.icon+'"/></svg></div>'+
+        '<div class="cart-line-info"><div class="name">'+p.name+'</div><div class="cat">'+p.cat+'</div>'+(sp.opts ? '<div class="opts">'+esc(sp.opts)+'</div>' : '')+
+          '<div class="qty-row"><button class="qty-btn" data-action="dec"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="qty-val">'+cart[id]+'</span><button class="qty-btn" data-action="inc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>'+
+        '</div>'+
+        '<div class="cart-line-right"><span class="price">'+peso(p.price*cart[id])+'</span><button class="remove-btn" data-action="remove">Remove</button></div>'+
+      '</div>';
+    }).join('');
+
+    wrap.querySelectorAll('.cart-line').forEach(function(line){
+      var id = line.getAttribute('data-id');
+      line.querySelector('[data-action="inc"]').addEventListener('click', function(){ cart[id]++; syncCartItem(id); renderCart(); });
+      line.querySelector('[data-action="dec"]').addEventListener('click', function(){ cart[id]--; if(cart[id]<=0) delete cart[id]; syncCartItem(id); renderCart(); });
+      line.querySelector('[data-action="remove"]').addEventListener('click', function(){ delete cart[id]; syncCartItem(id); renderCart(); });
+    });
+
+    var sub = cartSubtotal();
+    var ship = shippingFee(sub);
+    document.getElementById('cartSummaryWrap').style.display = 'block';
+    document.getElementById('sumSubtotal').textContent = peso(sub);
+    document.getElementById('sumShipping').textContent = ship===0 ? 'Free' : peso(ship);
+    document.getElementById('sumTotal').textContent = peso(sub+ship);
+  }
+
+  function syncCartItem(id){
+    var sp = splitKey(id);
+    api('api/cart.php', {method:'POST', body:{product_id:sp.id, options:sp.opts, qty:cart[id]||0}}).catch(function(){});
+  }
+
+  document.getElementById('placeOrderBtn').addEventListener('click', function(){
+    var ids = Object.keys(cart).filter(function(id){return cart[id]>0;});
+    if(ids.length===0) return;
+    if(!profile.name || !profile.phone || !profile.address){
+      showToast('Add your name, phone and address under Profile first');
+      goto('profile');
+      return;
+    }
+    var items = ids.map(function(key){ var sp = splitKey(key); return {id:sp.id, qty:cart[key], options:optsObj(sp.opts)}; });
+    var btn = this;
+    btn.disabled = true;
+    api('api/orders.php', {method:'POST', body:{
+      name: profile.name, phone: profile.phone, address: [profile.address, profile.city, profile.zip].filter(Boolean).join(', '),
+      items: items
+    }}).then(function(){
+      cart = {};
+      renderCart();
+      return loadOrders();
+    }).then(function(){
+      showToast('Order placed — track it under Order history');
+      goto('orders');
+    }).catch(function(err){
+      showToast(err.message);
+    }).finally(function(){
+      btn.disabled = false;
+    });
+  });
+
+  var statusSteps = ['pending','processing','shipped','completed'];
+  var statusLabels = {pending:'Placed', processing:'Processing', shipped:'Shipped', completed:'Delivered'};
+  function loadOrders(){
+    return api('api/orders.php').then(function(data){
+      orderHistory = data.orders || [];
+    }).catch(function(){ orderHistory = []; });
+  }
+
+  function payInfo(o){
+    if(o.status==='cancelled') return '';
+    if(o.payment_status==='paid') return '<span class="status-badge status-completed">Paid</span>';
+    if(o.payment_method==='online') return '<span class="status-badge status-pending">Awaiting payment</span> <button type="button" class="btn btn-primary" data-pay="'+o.id+'" style="padding:6px 12px;">Pay now</button>';
+    return '<span class="status-badge status-processing">Cash on delivery</span>';
+  }
+  function recvBlock(o){
+    if(o.status !== 'completed') return '';
+    if(o.received_date) return '<div class="recv done">✓ You confirmed this order arrived on '+esc(o.received_date)+'. Thank you!</div>';
+    return '<div class="recv"><p><b>The shop marked this order as delivered.</b>Did it arrive? Please confirm so we know it reached you.</p>'+
+      '<div class="acts"><button type="button" class="btn btn-primary" data-recv="'+esc(o.id)+'">Order received</button>'+
+      '<button type="button" class="ask-link" data-ask="'+esc(o.id)+'">I haven\'t received it</button></div></div>';
+  }
+  function renderOrders(){
+    var wrap = document.getElementById('ordersList');
+    if(orderHistory.length===0){
+      wrap.innerHTML = '<div class="empty-state"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg><div>No orders yet.</div></div>';
+      return;
+    }
+    wrap.innerHTML = orderHistory.map(function(o){
+      var total = o.items.reduce(function(s,it){return s+it.qty*it.price;},0);
+      var itemsText = o.items.map(function(it){return esc(it.name)+(it.options ? ' ('+esc(it.options)+')' : '')+' × '+it.qty;}).join(', ');
+      var stepIndex = statusSteps.indexOf(o.status);
+      var steps = statusSteps.map(function(s,i){
+        var filled = o.status!=='cancelled' && i<=stepIndex;
+        return '<div class="step'+(filled?' filled':'')+'"><div class="dot">'+(filled?'✓':(i+1))+'</div><div class="label">'+statusLabels[s]+'</div></div>';
+      }).join('');
+      return '<div class="order-card">'+
+        '<div class="order-top"><div><span class="id">'+o.id+'</span> <span class="date">— '+o.date+'</span></div><span class="status-badge status-'+o.status+'">'+o.status.charAt(0).toUpperCase()+o.status.slice(1)+'</span></div>'+
+        '<div class="order-items">'+itemsText+'</div>'+
+        (o.status!=='cancelled' ? '<div class="stepper">'+steps+'</div>' : '')+recvBlock(o)+cxNote(o)+
+        '<div class="order-foot" style="margin-top:14px;"><span class="grp">'+payInfo(o)+'<button type="button" class="ask-link" data-ask="'+esc(o.id)+'">Message us about this order</button>'+cancelBlock(o)+'</span><span class="total">'+peso(total)+'</span></div>'+
+      '</div>';
+    }).join('');
+  }
+
+
+  /* ---------- cancel an order ---------- */
+  function cancelBlock(o){
+    if(o.status==='pending') return '<button type="button" class="cancel-link" data-cancel="'+esc(o.id)+'">Cancel order</button>';
+    if(o.status==='processing') return '<button type="button" class="ask-link" data-ask="'+esc(o.id)+'">Want to cancel? Message us</button>';
+    return '';
+  }
+  function cxNote(o){
+    if(o.status!=='cancelled') return '';
+    var d = o.cancelled_at ? String(o.cancelled_at).slice(0,10) : '';
+    var who = o.cancelled_by==='customer' ? 'You cancelled this order'+(d?' on '+esc(d):'')+(o.cancel_reason?' ('+esc(o.cancel_reason)+')':'')+'.'
+            : o.cancelled_by==='system' ? 'This order was cancelled because the online payment wasn\'t completed in time.'
+            : 'The shop cancelled this order.';
+    var pay = o.payment_status==='paid' ? ' <b>Your online payment will be refunded.</b> We\'ll message you when it\'s done.'
+            : o.payment_status==='refunded' ? ' <b>Your payment was refunded.</b>' : '';
+    return '<div class="cxnote">'+who+pay+'</div>';
+  }
+  var cxId = null, cxOv = document.getElementById('cxOverlay');
+  function cxOpen(id){
+    cxId = id;
+    document.getElementById('cxTitle').textContent = 'Cancel order '+id+'?';
+    document.getElementById('cxReason').value = ''; document.getElementById('cxNote').value = ''; document.getElementById('cxErr').textContent = '';
+    document.getElementById('cxGo').disabled = false;
+    cxOv.classList.add('open');
+  }
+  function cxClose(){ cxOv.classList.remove('open'); cxId = null; }
+  document.getElementById('ordersList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-cancel]'); if(b) cxOpen(b.getAttribute('data-cancel'));
+  });
+  document.getElementById('cxReason').addEventListener('change', function(){ document.getElementById('cxErr').textContent = ''; });
+  document.getElementById('cxKeep').addEventListener('click', cxClose);
+  cxOv.addEventListener('click', function(e){ if(e.target === cxOv) cxClose(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && cxId) cxClose(); });
+  document.getElementById('cxGo').addEventListener('click', function(){
+    var reason = document.getElementById('cxReason').value, err = document.getElementById('cxErr'), go = this;
+    if(!reason){ err.textContent = 'Please choose a reason.'; return; }
+    err.textContent = ''; go.disabled = true;
+    api('api/cancel_order.php', {method:'POST', body:{order_id:cxId, reason:reason, note:document.getElementById('cxNote').value}}).then(function(d){
+      cxClose();
+      return loadOrders().then(function(){ renderOrders(); showToast(d.refund_needed ? 'Order cancelled. We\'ll refund your online payment.' : 'Your order was cancelled.'); });
+    }).catch(function(e){
+      err.textContent = e.message; go.disabled = false;
+      loadOrders().then(renderOrders);        // the order may have moved on: refresh so the buttons are right
+    });
+  });
+
+  function renderProfile(){
+    document.getElementById('pfName').value = profile.name;
+    document.getElementById('pfEmail').value = profile.email;
+    document.getElementById('pfPhone').value = profile.phone;
+    document.getElementById('pfAddress').value = profile.address;
+    document.getElementById('pfCity').value = profile.city;
+    document.getElementById('pfZip').value = profile.zip;
+  }
+  document.getElementById('saveProfileBtn').addEventListener('click', function(){
+    profile.name    = document.getElementById('pfName').value.trim();
+    profile.phone   = document.getElementById('pfPhone').value.trim();
+    profile.address = document.getElementById('pfAddress').value.trim();
+    profile.city    = document.getElementById('pfCity').value.trim();
+    profile.zip     = document.getElementById('pfZip').value.trim();
+    // email is the account identifier and isn't editable here.
+
+    api('api/profile.php', {method:'PUT', body:{
+      name: profile.name, phone: profile.phone, address: profile.address, city: profile.city, zip: profile.zip
+    }}).then(function(){
+      updateSidebar();
+      showToast('Profile saved');
+    }).catch(function(err){ showToast(err.message); });
+  });
+
+  function updateSidebar(){
+    document.getElementById('sidebarName').textContent = profile.name || 'Guest';
+    document.getElementById('sidebarEmail').textContent = profile.email || '';
+    document.getElementById('sidebarEmail').title = profile.email || '';
+    document.getElementById('sidebarName').title = profile.name || '';
+    document.getElementById('avatarInitial').textContent = (profile.name||'G').charAt(0).toUpperCase();
+  }
+
+  /* ---------- Messages ---------- */
+  var msgs = [], msgTimer = null, askOrder = '';
+  var msgThreadEl = document.getElementById('msgThread');
+  function msgView(){ return document.getElementById('view-messages').classList.contains('active'); }
+  function fillOrderSelect(){
+    var sel = document.getElementById('msgOrder'), keep = askOrder || sel.value;
+    sel.innerHTML = '<option value="">General question</option>' + orderHistory.map(function(o){
+      return '<option value="'+esc(o.id)+'">About order '+esc(o.id)+' ('+esc(o.status)+')</option>';
+    }).join('');
+    sel.value = keep; if(sel.value !== keep) sel.value = '';
+    askOrder = '';
+  }
+  function paintMessages(stick){
+    var was = MBChat.atBottom(msgThreadEl);
+    msgThreadEl.innerHTML = MBChat.bubbles(msgs, 'customer', 'No messages yet. Ask us about an order, stock, or anything else. We\'ll reply here.');
+    if(stick || was) MBChat.toBottom(msgThreadEl);
+  }
+  function loadMessages(stick){
+    return api('api/messages.php').then(function(d){
+      var changed = JSON.stringify(d.messages.map(function(m){return [m.id,m.is_read];})) !== JSON.stringify(msgs.map(function(m){return [m.id,m.is_read];}));
+      msgs = d.messages || [];
+      if(changed || stick) paintMessages(stick);
+      if(msgView() && msgs.some(function(m){ return m.sender==='admin' && !m.is_read; })){
+        api('api/messages.php', {method:'PUT'}).then(function(){ msgs.forEach(function(m){ if(m.sender==='admin') m.is_read = true; }); if(window.MBNotify) MBNotify.refresh(); }).catch(function(){});
+      }
+    }).catch(function(){});
+  }
+  function openMessages(){
+    fillOrderSelect();
+    loadMessages(true);
+    setTimeout(function(){ document.getElementById('msgBody').focus(); }, 50);
+  }
+  MBChat.composer({
+    textarea: document.getElementById('msgBody'), button: document.getElementById('msgSend'),
+    onSend: function(body){
+      return api('api/messages.php', {method:'POST', body:{body:body, order_id:document.getElementById('msgOrder').value}}).then(function(){ return loadMessages(true); });
+    },
+    onError: function(e){ showToast(e.message); }
+  });
+  document.getElementById('ordersList').addEventListener('click', function(e){
+    var r = e.target.closest('[data-recv]'); if(!r) return;
+    r.disabled = true;
+    api('api/confirm_receipt.php', {method:'POST', body:{order_id:r.getAttribute('data-recv')}}).then(function(){
+      return loadOrders();
+    }).then(function(){ renderOrders(); showToast('Thanks for confirming!'); }).catch(function(err){ r.disabled = false; showToast(err.message); });
+  });
+  document.getElementById('ordersList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ask]'); if(!b) return;
+    askOrder = b.getAttribute('data-ask'); goto('messages');
+  });
+  if(window.MBNotify){
+    MBNotify.onUpdate(function(d){
+      var n = document.getElementById('navMsg'); n.textContent = d.messages_unread; n.hidden = !d.messages_unread;
+      if(d.messages_unread && msgView()) loadMessages(false);
+      // Order progress changed since the page loaded: refresh the history so the tracker is current.
+      var sig = (d.notifications||[]).filter(function(x){return x.order_id;}).map(function(x){return x.id;}).join(',');
+      if(sig !== orderSig){ var first = orderSig === null; orderSig = sig; if(!first) loadOrders().then(function(){ if(document.getElementById('view-orders').classList.contains('active')) renderOrders(); }); }
+    });
+  }
+  var orderSig = null;
+  window.addEventListener('mb:notify', function(e){ if(!(msgView() && e.detail.type === 'message')) showToast(e.detail.title); });
+  window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if(['cart','orders','profile','messages'].indexOf(h) >= 0) goto(h); });
+
+  /* Theme toggle */
+  var themeBtn = document.getElementById('themeToggle');
+  function currentTheme(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if(t) return t;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paintThemeToggle(){
+    themeBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#'+(currentTheme()==='dark' ? 'i-sun' : 'i-moon')+'"/></svg>';
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = currentTheme()==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('masterbaits_theme', next); }catch(e){}
+    paintThemeToggle();
+  });
+  paintThemeToggle();
+
+  document.getElementById('logoutLink').addEventListener('click', function(e){
+    e.preventDefault();
+    api('api/logout.php', {method:'POST'}).finally(function(){ window.location.href = 'login.html'; });
+  });
+
+  /* Init */
+  api('api/me.php').then(function(session){
+    if(session.role !== 'customer'){
+      window.location.href = session.role === 'admin' ? 'admin-dashboard.html' : 'login.html';
+      return;
+    }
+    profile = session.profile;
+    updateSidebar();
+    renderProfile();
+
+    return Promise.all([
+      api('api/categories.php').then(function(data){
+        (data.categories||[]).forEach(function(c){ catNames[c.id] = c.name; });
+      }).then(function(){
+        return api('api/products.php').then(function(data){
+          catalog = (data.products||[]).map(function(p){ return {id:p.id, cat:catNames[p.cat]||p.cat, name:p.name, price:Number(p.price), icon:p.icon}; });
+        });
+      }),
+      api('api/cart.php').then(function(data){ cart = data.cart || {}; }),
+      loadOrders()
+    ]).then(function(){
+      var h = location.hash.slice(1);
+      if(['cart','orders','profile','messages'].indexOf(h) >= 0) goto(h); else renderCart();
+    });
+  }).catch(function(){
+    window.location.href = 'login.html';
+  });
+
+  document.getElementById('ordersList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-pay]'); if(!b) return;
+    b.disabled = true;
+    api('api/pay.php', {method:'POST', body:{order_id:b.dataset.pay}}).then(function(r){ window.location.href = r.checkout_url; }).catch(function(err){ b.disabled = false; showToast(err.message); });
+  });
+  (function(){
+    var q = new URLSearchParams(location.search), id = q.get('order'), r = q.get('pay');
+    if(!id || !r) return;
+    history.replaceState(null, '', location.pathname);
+    if(r !== 'return'){ showToast('Payment cancelled. You can pay from your orders any time.'); return; }
+    var tries = 0;
+    (function check(){
+      api('api/pay.php?verify='+encodeURIComponent(id)).then(function(d){
+        if(d.payment_status === 'paid'){ showToast('Payment received. Thank you!'); loadOrders().then(renderOrders); }
+        else if(++tries < 4){ setTimeout(check, 2500); }
+        else { showToast('We haven\'t received the payment yet. It can take a minute.'); loadOrders().then(renderOrders); }
+      }).catch(function(){});
+    })();
+  })();
+})();
+</script>
+</body>
+</html>
